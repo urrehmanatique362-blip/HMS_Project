@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-2" style="font-family: 'Orbitron', sans-serif; background: linear-gradient(135deg, #00ff88, #00cc66); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        DOCTOR MANAGEMENT
+    </h2>
+    <div class="d-flex align-items-center">
+        <span style="color: rgba(255, 255, 255, 0.5);">Assigned to:</span>
+        <span class="badge ms-2" style="background: linear-gradient(135deg, #00ff88, #00cc66); color: #000; padding: 0.5rem 1rem;">Dawood Zahid</span>
+    </div>
+</div>
+
+<!-- Add Doctor Form -->
+<div class="card mb-4" style="border: 2px solid rgba(0, 255, 136, 0.3);">
+    <div class="card-body p-4">
+        <h5 class="mb-4" style="color: #00ff88; font-family: 'Orbitron', sans-serif;">
+            <i class="fa-solid fa-user-plus me-2"></i>ADD NEW DOCTOR
+        </h5>
+        <form action="" method="POST">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">DOCTOR NAME</label>
+                    <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">SPECIALIZATION</label>
+                    <input type="text" name="specialization" class="form-control" placeholder="e.g., Cardiologist" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">SCHEDULE</label>
+                    <input type="text" name="schedule" class="form-control" placeholder="Mon-Fri 9-5">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">CONTACT</label>
+                    <input type="text" name="contact" class="form-control" placeholder="Phone">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100" style="padding: 0.8rem;">
+                        <i class="fa-solid fa-plus me-2"></i>ADD
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Doctors Table -->
+<div class="table-container">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px; padding: 1.2rem;">ID</th>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px;">Name</th>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px;">Specialization</th>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px;">Schedule</th>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px;">Contact</th>
+                    <th style="color: #00ff88; text-transform: uppercase; letter-spacing: 2px;" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in doctors %}
+                <tr style="transition: all 0.3s;">
+                    <td class="fw-bold" style="color: #00ff88; font-family: 'Orbitron', sans-serif;">#{{ d.id }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #00ff88, #00cc66); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                                <i class="fa-solid fa-user-doctor" style="color: #000;"></i>
+                            </div>
+                            <span class="fw-bold" style="font-size: 1.05rem;">{{ d.name }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88; padding: 0.4rem 0.8rem;">
+                            {{ d.specialization }}
+                        </span>
+                    </td>
+                    <td style="color: rgba(255, 255, 255, 0.8);">{{ d.schedule }}</td>
+                    <td style="color: rgba(255, 255, 255, 0.8);">{{ d.contact }}</td>
+                    <td class="text-end">
+                        <a href="/doctor/delete/{{ d.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this doctor?')" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table tbody tr:hover {
+        background: rgba(0, 255, 136, 0.05);
+        transform: translateX(5px);
+        box-shadow: -5px 0 0 #00ff88;
+    }
+
+    .card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #00ff88, #00cc66, #00ff88);
+        border-radius: 20px;
+        opacity: 0;
+        z-index: -1;
+        transition: opacity 0.3s;
+        animation: rotate 4s linear infinite;
+    }
+
+    .card:hover::after {
+        opacity: 0.3;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}

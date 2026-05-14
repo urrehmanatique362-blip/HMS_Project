@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="fw-bold display-4 floating" style="font-family: 'Orbitron', sans-serif; background: linear-gradient(135deg, #00ffff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        HOSPITAL OPERATIONS
+    </h1>
+    <p class="text-muted fs-5">Select a module to access your workflow</p>
+</div>
+
+<div class="row g-4">
+    <!-- Module: Patients -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <div class="mb-4">
+                    <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #00ffff, #0088ff); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);">
+                        <i class="fa-solid fa-bed-pulse fa-2x" style="color: #000;"></i>
+                    </div>
+                </div>
+                <h4 class="card-title fw-bold mb-3" style="font-family: 'Orbitron', sans-serif; color: #00ffff;">PATIENTS</h4>
+                <p class="card-text text-muted mb-4">Registration, medical history & admission management</p>
+                <a href="/patients" class="btn btn-primary w-100">
+                    <i class="fa-solid fa-arrow-right me-2"></i>ACCESS MODULE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module: Doctors -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <div class="mb-4">
+                    <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #00ff88, #00cc66); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);">
+                        <i class="fa-solid fa-user-md fa-2x" style="color: #000;"></i>
+                    </div>
+                </div>
+                <h4 class="card-title fw-bold mb-3" style="font-family: 'Orbitron', sans-serif; color: #00ff88;">DOCTORS</h4>
+                <p class="card-text text-muted mb-4">Staff profiles, specializations & schedules</p>
+                <a href="/doctors" class="btn btn-success w-100">
+                    <i class="fa-solid fa-arrow-right me-2"></i>ACCESS MODULE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module: Appointments -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <div class="mb-4">
+                    <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #ff0055, #ff00ff); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(255, 0, 85, 0.4);">
+                        <i class="fa-solid fa-calendar-days fa-2x" style="color: #fff;"></i>
+                    </div>
+                </div>
+                <h4 class="card-title fw-bold mb-3" style="font-family: 'Orbitron', sans-serif; color: #ff0055;">APPOINTMENTS</h4>
+                <p class="card-text text-muted mb-4">Booking, cancellations & status tracking</p>
+                <a href="/appointments" class="btn btn-danger w-100">
+                    <i class="fa-solid fa-arrow-right me-2"></i>ACCESS MODULE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module: Laboratory -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <div class="mb-4">
+                    <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #ffaa00, #ff6600); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(255, 170, 0, 0.4);">
+                        <i class="fa-solid fa-microscope fa-2x" style="color: #000;"></i>
+                    </div>
+                </div>
+                <h4 class="card-title fw-bold mb-3" style="font-family: 'Orbitron', sans-serif; color: #ffaa00;">LABORATORY</h4>
+                <p class="card-text text-muted mb-4">Test results, reports & diagnostics</p>
+                <a href="/lab" class="btn btn-warning w-100">
+                    <i class="fa-solid fa-arrow-right me-2"></i>ACCESS MODULE
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+        transform: rotate(45deg);
+        animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+        0% { transform: rotate(45deg) translateY(-100%); }
+        100% { transform: rotate(45deg) translateY(100%); }
+    }
+</style>
+{% endblock %}

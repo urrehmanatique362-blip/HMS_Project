@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-2" style="font-family: 'Orbitron', sans-serif; background: linear-gradient(135deg, #00ffff, #0088ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            PATIENT MANAGEMENT
+        </h2>
+        <div class="d-flex align-items-center">
+            <span style="color: rgba(255, 255, 255, 0.5);">Assigned to:</span>
+            <span class="badge ms-2" style="background: linear-gradient(135deg, #00ffff, #0088ff); color: #000; padding: 0.5rem 1rem;">Ahmar Ali</span>
+        </div>
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="fa-solid fa-plus me-2"></i>NEW PATIENT
+    </button>
+</div>
+
+<!-- Search Bar -->
+<div class="table-container mb-4" style="padding: 1.5rem;">
+    <form action="" method="GET">
+        <div class="row g-3">
+            <div class="col-md-9">
+                <div class="input-group" style="background: rgba(0, 0, 0, 0.3); border-radius: 50px; padding: 0.3rem; border: 1px solid rgba(0, 255, 255, 0.3);">
+                    <span class="input-group-text bg-transparent border-0" style="color: #00ffff;">
+                        <i class="fa-solid fa-search fa-lg"></i>
+                    </span>
+                    <input type="text" name="search" class="form-control bg-transparent border-0" placeholder="Search by Name or Contact..." style="color: #fff; font-size: 1.1rem;">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100" style="border-radius: 50px; padding: 0.8rem;">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>SEARCH
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Table -->
+<div class="table-container">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px; padding: 1.2rem;">ID</th>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px;">Name</th>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px;">Age / Gender</th>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px;">Contact</th>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px;">History</th>
+                    <th style="color: #00ffff; text-transform: uppercase; letter-spacing: 2px;" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in patients %}
+                <tr style="transition: all 0.3s;">
+                    <td class="fw-bold" style="color: #00ffff; font-family: 'Orbitron', sans-serif;">#{{ p.id }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #00ffff, #0088ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                                <i class="fa-solid fa-user" style="color: #000;"></i>
+                            </div>
+                            <span class="fw-bold" style="font-size: 1.05rem;">{{ p.name }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge me-2" style="background: rgba(0, 255, 255, 0.2); color: #00ffff; border: 1px solid #00ffff; padding: 0.4rem 0.8rem;">{{ p.age }}</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);">{{ p.gender }}</span>
+                    </td>
+                    <td style="color: rgba(255, 255, 255, 0.8);">{{ p.contact }}</td>
+                    <td><small style="color: rgba(255, 255, 255, 0.5);">{{ p.history or 'No history' }}</small></td>
+                    <td class="text-end">
+                        <a href="/patient/delete/{{ p.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this patient record?')" title="Delete" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form method="POST" action="/patients">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-user-plus me-2"></i>ADD NEW PATIENT
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label">FULL NAME</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">AGE</label>
+                            <input type="number" name="age" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">GENDER</label>
+                            <select name="gender" class="form-select">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">CONTACT</label>
+                            <input type="text" name="contact" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">MEDICAL HISTORY</label>
+                            <textarea name="history" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-save me-2"></i>Save Record
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .table tbody tr:hover {
+        background: rgba(0, 255, 255, 0.05);
+        transform: translateX(5px);
+        box-shadow: -5px 0 0 #00ffff;
+    }
+</style>
+{% endblock %}

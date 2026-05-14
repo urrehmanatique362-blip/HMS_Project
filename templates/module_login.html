@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-lg" style="border: 2px solid rgba(255, 170, 0, 0.5);">
+            <div class="card-header text-center py-4" style="background: linear-gradient(135deg, rgba(255, 170, 0, 0.2), rgba(255, 102, 0, 0.2)); border-bottom: 2px solid rgba(255, 170, 0, 0.3);">
+                <div class="mb-3">
+                    <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #ffaa00, #ff6600); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(255, 170, 0, 0.6); animation: pulse-glow 2s infinite;">
+                        <i class="fa-solid fa-shield-halved fa-3x" style="color: #000;"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-2" style="font-family: 'Orbitron', sans-serif; color: #ffaa00; text-transform: uppercase;">
+                    SECURITY CHECKPOINT
+                </h3>
+                <p class="text-muted mb-0">Module Authorization Required</p>
+            </div>
+            <div class="card-body p-5">
+                <div class="alert d-flex align-items-center mb-4" style="background: rgba(255, 170, 0, 0.1); border: 1px solid rgba(255, 170, 0, 0.3); color: #ffaa00;">
+                    <i class="fa-solid fa-lock fa-2x me-3"></i>
+                    <div>
+                        <div class="small text-uppercase fw-bold mb-1">LOCKED MODULE</div>
+                        <div class="fs-5 fw-bold" style="font-family: 'Orbitron', sans-serif;">{{ module_name|upper }}</div>
+                    </div>
+                </div>
+
+                <p class="text-center mb-4" style="color: rgba(255, 255, 255, 0.7); font-size: 1.1rem;">
+                    Please authenticate as <strong style="color: #ffaa00;">{{ required_user|upper }}</strong> or <strong style="color: #00ffff;">ADMIN</strong>
+                </p>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fa-solid fa-user me-2"></i>MODULE USERNAME</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter authorized username" required style="font-size: 1.1rem;">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fa-solid fa-key me-2"></i>PASSWORD</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter password" required style="font-size: 1.1rem;">
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 py-3 fs-5">
+                        <i class="fa-solid fa-unlock me-2"></i>UNLOCK MODULE
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <a href="/" class="text-decoration-none" style="color: rgba(255, 255, 255, 0.5); transition: all 0.3s;">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Return to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes pulse-glow {
+        0%, 100% {
+            box-shadow: 0 0 40px rgba(255, 170, 0, 0.6);
+        }
+        50% {
+            box-shadow: 0 0 60px rgba(255, 170, 0, 0.9), 0 0 80px rgba(255, 170, 0, 0.6);
+        }
+    }
+
+    a:hover {
+        color: #ffaa00 !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card shadow-lg" style="border: 2px solid rgba(0, 255, 255, 0.5);">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <div class="floating mb-4">
+                        <div style="width: 100px; height: 100px; margin: 0 auto; background: linear-gradient(135deg, #00ffff, #0088ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);">
+                            <i class="fa-solid fa-hospital-user fa-3x" style="color: #000;"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-2" style="font-family: 'Orbitron', sans-serif; background: linear-gradient(135deg, #00ffff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        SYSTEM ACCESS
+                    </h2>
+                    <p class="text-muted">Enter credentials to authenticate</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fa-solid fa-user me-2"></i>USERNAME</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter your username" required style="font-size: 1.1rem;">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fa-solid fa-lock me-2"></i>PASSWORD</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter your password" required style="font-size: 1.1rem;">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 fs-5">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i>AUTHENTICATE
+                    </button>
+                </form>
+
+                <div class="mt-5 text-center">
+                    <div style="background: rgba(0, 255, 255, 0.1); border: 1px solid rgba(0, 255, 255, 0.3); border-radius: 10px; padding: 1rem;">
+                        <i class="fa-solid fa-shield-halved text-primary me-2"></i>
+                        <span class="text-muted small">SECURED BY RADA SYSTEMS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+        animation: slide 2s infinite;
+    }
+
+    @keyframes slide {
+        0% { left: -100%; }
+        100% { left: 100%; }
+    }
+</style>
+{% endblock %}
